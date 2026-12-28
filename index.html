@@ -19,11 +19,15 @@
   h3 { margin:.5rem 0 0; }
   .when { margin:0; font-size:.95rem; opacity:.8; }
   img { max-width:100%; }
+  .photo { width:12rem; height:12rem; object-fit:cover; border-radius:50%; }
+  nav a[aria-current] { font-weight:bold; text-decoration-thickness:3px; }
+  [hidden] { display:none !important; }
 </style>
 </head>
 <body>
-<nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-<header>
+<nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<header id="home">
+  <img class="photo" src="headshot.jpg" alt="Jessie Jiang" onerror="this.remove()">
   <h1>Jessie Jiang</h1>
   <p>I study mechanical and aerospace engineering at Princeton University (expected May 2029), with minors in sustainable energy and materials science and engineering.</p>
   <svg viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q50 0 100 20T200 20T300 20T400 20T500 20T600 20T700 20T800 20"/></svg>
@@ -40,6 +44,7 @@
     <h3>Microplastic-transport wave tank</h3>
     <p class="when">Research intern, DiBenedetto Fluids Lab, June to July 2026</p>
     <p>I redesigned undulator and double-helix rod components and developed Raspberry Pi and Pico dual-motor control, holding the frequency difference within 0.2 Hz under typical loads (0.5 Hz peak). Mechanical changes raised maximum frequency by 33%.</p>
+    <p><a href="HMEI2026_Presentation.pdf" target="_blank">View my HMEI presentation (PDF)</a></p>
   </article>
   <article>
     <h3>Autonomous rover</h3>
@@ -85,5 +90,18 @@
   <p><a href="mailto:jj2922@princeton.edu">jj2922@princeton.edu</a></p>
   <p><a href="https://www.linkedin.com/in/jessie-jiang09/">LinkedIn</a></p>
 </section>
+<script>
+  const tabs = document.querySelectorAll('header, section');
+  function show() {
+    let id = location.hash.slice(1);
+    if (![...tabs].some(t => t.id === id)) id = 'home';
+    tabs.forEach(t => t.hidden = t.id !== id);
+    document.querySelectorAll('nav a').forEach(a =>
+      a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', show);
+  show();
+</script>
 </body>
 </html>
