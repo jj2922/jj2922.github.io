@@ -28,8 +28,22 @@
   nav a { color:#fff; text-decoration:none; }
   .brand { margin-right:auto; font:italic bold 1.3rem system-ui,sans-serif; }
   .brand b { color:#e87722; font:bold 2rem Georgia,serif; margin-right:.6rem; }
-  header { position:relative; display:flex; flex-wrap:wrap; gap:2rem; align-items:center; justify-content:space-between; padding:4rem 5vw 7rem; min-height:65vh; color:#fff; background:linear-gradient(#0c1024,#3b2b52 50%,#a4502f); }
-  header svg { position:absolute; left:0; bottom:0; height:6rem; stroke:#ffc58f; }
+  /* header { position:relative; display:flex; flex-wrap:wrap; gap:2rem; align-items:center; justify-content:space-between; padding:4rem 5vw 7rem; min-height:65vh; color:#fff; background:linear-gradient(#0c1024,#3b2b52 50%,#a4502f); }
+  header svg { position:absolute; left:0; bottom:0; height:6rem; stroke:#ffc58f; } */
+
+  header {
+  position: relative;
+  background: linear-gradient(#fffaf5, #ffe2c6 55%, #f59b42);
+}
+
+header svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 6rem;
+  stroke: #121212; /* Classic Princeton charcoal-black for crisp contrast */
+}
+
   h1 { font-style:italic; letter-spacing:-.03em; }
   .buttons { display:flex; flex-wrap:wrap; gap:.8rem; }
   .buttons a { color:#fff; border:2px solid #fff; border-radius:2rem; padding:.5rem 1.3rem; text-decoration:none; position:relative; }
