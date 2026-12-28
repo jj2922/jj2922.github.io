@@ -1,110 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Electric speedboat | Jessie Jiang</title>
-<style>
-:root {
-  --text: #14213d;
-  --link: #843700;
-  --line: rgba(20, 33, 61, .22);
-  --orange: #f59b42;
-  --orange-light: #ffe2c6;
-  --nav: #111;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; color: var(--text);
-  font: 1.05rem/1.65 system-ui, sans-serif;
-  background: var(--orange);
-}
-nav {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem;
-  padding: .8rem 5vw; background: var(--nav);
-  border-bottom: 4px solid #e87722;
-}
-nav a { color: #fff; text-decoration: none; }
-nav .brand { margin-right: auto; font-weight: 700; font-style: italic; }
-.hero {
-  padding: 4rem 5vw 5rem; min-height: 45vh;
-  background: linear-gradient(#fffaf5, var(--orange-light) 55%, var(--orange));
-}
-h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.05; margin: 0 0 1rem; }
-main { width: min(100% - 10vw, 1100px); margin: 0 auto; padding: 2.5rem 0 4rem; }
-h2 { margin: 0 0 1rem; }
-.about-copy { max-width: 780px; }
-.project-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem; margin-top: 1.5rem;
-}
-.project-card {
-  display: block; min-height: 190px; padding: 1.4rem;
-  color: var(--text); text-decoration: none;
-  background: rgba(255,255,255,.32);
-  border: 1px solid rgba(20,33,61,.2); border-radius: 12px;
-  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
-}
-.project-card:hover, .project-card:focus-visible {
-  transform: translateY(-4px); background: rgba(255,255,255,.58);
-  box-shadow: 0 8px 22px rgba(20,33,61,.12);
-}
-.project-card:focus-visible, a:focus-visible { outline: 3px solid #14213d; outline-offset: 3px; }
-.project-card h3 { margin: 0 0 .4rem; font-size: 1.3rem; }
-.meta { margin: 0 0 .8rem; font-size: .94rem; opacity: .8; }
-.card-cta { display: inline-block; margin-top: .7rem; font-weight: 650; }
-.contact { border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 3rem; }
-a.inline-link { color: var(--link); }
-.detail-intro { max-width: 850px; }
-.detail-section { margin-top: 2.2rem; max-width: 850px; }
-.detail-section h2 { font-size: 1.35rem; }
-.back-link { display: inline-block; margin-bottom: 1.5rem; color: var(--link); font-weight: 650; }
-.detail-placeholder {
-  padding: 1rem 1.2rem; border-left: 3px solid rgba(20,33,61,.45);
-  background: rgba(255,255,255,.25);
-}
-footer { padding: 1.5rem 5vw; background: #111; color: white; }
-footer a { color: white; }
-@media (max-width: 700px) {
-  nav { gap: .8rem; padding-inline: 1rem; }
-  nav .brand { width: 100%; }
-  .hero { padding: 3rem 1.25rem; min-height: auto; }
-  main { width: calc(100% - 2.5rem); }
-  .project-grid { grid-template-columns: 1fr; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electric Speedboat | Jessie Jiang</title>
+  <style>
+    :root { --text: #111827; --muted: #52525b; --border: #e4e4e7; --placeholder: #f4f4f5; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      line-height: 1.65;
+    }
+    .back-link { display: inline-block; color: var(--muted); text-decoration: none; margin-bottom: 2rem; font-size: 0.95rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.25rem 0; }
+    h1 { font-size: 2.3rem; margin: 0 0 0.75rem 0; letter-spacing: -0.02em; }
+    h1 em { font-style: italic; font-weight: 500; }
+    .lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 2rem 0; }
+    h2 { font-size: 1.4rem; margin: 3rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+    .hero-slot {
+      width: 100%; aspect-ratio: 16 / 9; background: var(--placeholder);
+      border: 1.5px dashed #cbd5e1; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; color: var(--muted); margin-bottom: 1.5rem;
+    }
+    .photo-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin: 1.5rem 0; }
+    .grid-slot {
+      aspect-ratio: 4 / 3; background: var(--placeholder); border: 1.5px dashed #cbd5e1;
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 1rem; color: var(--muted); font-size: 0.85rem;
+    }
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0;
+      padding: 1.25rem; background: #fafafa; border: 1px solid var(--border); border-radius: 8px;
+    }
+    .metric strong { display: block; font-size: 1.15rem; }
+    .metric span { font-size: 0.85rem; color: var(--muted); display: block; margin-top: 0.2rem; }
+    .project-footer {
+      display: flex; justify-content: space-between; margin-top: 4rem;
+      padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+    .project-footer a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.95rem; }
+    @media (max-width: 640px) { .metrics-grid, .photo-grid-2 { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-<!-- The same navigation and color palette are shared across all project pages. -->
-<nav>
-  <a class="brand" href="../index.html">Jessie Jiang</a>
-  <a href="../index.html#about">About</a>
-  <a href="../index.html#projects">Projects</a>
-  <a href="../index.html#contact">Contact</a>
-</nav>
-<header class="hero">
-  <a class="back-link" href="../index.html#projects">← Back to all projects</a>
-  <h1>Electric speedboat</h1>
-  <p>Mechanical team member · Princeton Electric Speedboating · November 2026–present</p>
-</header>
-<main>
-  <section class="detail-intro">
-    <h2>Project overview</h2>
-    <p>I lead the design of a load-bearing boarding step plate, model a cockpit air tank holder and help with installation on the boat.</p>
-    
-  </section>
-  <section class="detail-section">
-    <h2>Component design and installation</h2>
-    <div class="detail-placeholder">
-      <!-- REPLACE THIS NOTE with your own technical details, images, and results.
-           Example image: <img src="../images/my-cad-model.png" alt="CAD model"
-           style="width:100%;height:auto;border-radius:8px;"> -->
-      <p>Add the boarding-step design, load considerations, air-tank-holder model, installation photos, and test results here.</p>
+
+  <a href="index.html#projects" class="back-link">&larr; All projects</a>
+
+  <p class="meta">Princeton Electric Speedboating · Mechanical Team Member · Nov 2026 – present</p>
+  <h1>Electric <em>Speedboat</em></h1>
+  <p class="lead">Structural boarding hardware, safety air-tank mounting, and hull integration for a collegiate electric racing boat.</p>
+
+  <div class="hero-slot">[Hero Photo Space: Electric Speedboat Hull / Cockpit Assembly]</div>
+
+  <h2>Context</h2>
+  <p>
+    On Princeton Electric Speedboating, I design load-bearing structural and safety fixtures inside tight marine packaging constraints and assist with hands-on composite and mechanical installation on the hull.
+  </p>
+
+  <div class="metrics-grid">
+    <div class="metric"><strong>[X] lbf</strong><span>design load for boarding step plate</span></div>
+    <div class="metric"><strong>Marine</strong><span>corrosion-resistant hardware</span></div>
+    <div class="metric"><strong>Cockpit</strong><span>tight-envelope air tank packaging</span></div>
+    <div class="metric"><strong>Hull Fit</strong><span>on-boat structural installation</span></div>
+  </div>
+
+  <h2>Components &amp; Installation</h2>
+  <div class="photo-grid-2">
+    <div>
+      <div class="grid-slot">[Photo Space 2: Boarding Step Plate CAD &amp; Load Check]</div>
+      <p><strong>1 · Load-Bearing Boarding Step Plate</strong> [Filler: Detail material choice, mounting pattern, and structural load analysis for driver entry/exit.]</p>
     </div>
-  </section>
-  <p style="margin-top:2.5rem;"><a class="back-link" href="../index.html#projects">← Back to all projects</a></p>
-</main>
-<footer>Jessie Jiang · <a href="mailto:jj2922@princeton.edu">Contact</a></footer>
+    <div>
+      <div class="grid-slot">[Photo Space 3: Cockpit Air Tank Holder CAD / On-Boat Fit]</div>
+      <p><strong>2 · Cockpit Air Tank Holder</strong> [Filler: Explain quick-release retention, vibration resistance under high-speed chop, and cockpit installation.]</p>
+    </div>
+  </div>
+
+  <div class="project-footer">
+    <a href="rover.html">&larr; Autonomous Rover</a>
+    <a href="index.html#projects">All projects &rarr;</a>
+  </div>
+
 </body>
 </html>
