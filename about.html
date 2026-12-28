@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Jessie Jiang</title>
+<style>
+:root{--ink:#14213d;--accent:#843700;--orange:#e87722;--bg:#fffaf5;--card:#fff;--line:#eadbcb}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 system-ui,sans-serif}
+a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding:1rem max(1.25rem,calc(50% - 540px));background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none}nav .brand{margin-right:auto;font-weight:700}
+main,.hero{width:min(1080px,100% - 2.5rem);margin:0 auto}
+.hero{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:2rem;padding:5rem 0 4rem}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.8rem,8vw,5.5rem);margin:0 0 1rem}h1 em{color:var(--orange)}
+h2{font-size:2rem;margin:0 0 1.25rem}h3{margin:.25rem 0 .5rem}
+.headshot img{width:min(300px,70vw);aspect-ratio:4/5;object-fit:cover;border-radius:160px 160px 12px 12px}
+.button{display:inline-block;margin:.5rem .5rem 0 0;padding:.5rem 1.25rem;border:1px solid var(--ink);border-radius:99px;color:var(--ink);text-decoration:none}
+.button.main{background:var(--ink);color:#fff}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1.5rem}
+.card{display:block;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--orange)}.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{padding:1.25rem}.card p{margin:.25rem 0}.meta{font-size:.9rem;opacity:.75}.cta{color:var(--accent);font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:.5rem 0}
+button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.1rem 1rem}
+body>header.hero{display:block}
+.detail-section{margin-top:1rem}.detail-intro{border:0;padding-top:0}
+main>section,main>p{max-width:850px}#projects,#about,#contact{max-width:none}
+.detail-placeholder{padding:1rem 1.25rem;background:var(--card);border:1px dashed var(--line);border-radius:12px}
+footer{padding:2rem 1.25rem;text-align:center;border-top:1px solid var(--line);font-size:.9rem}
+body{background:#ffe2c6}
+nav{background:#000;border-bottom:4px solid #e87722;align-items:center}
+nav a{color:#fff}nav .brand{display:flex;align-items:center;gap:.6rem}nav .brand img{height:2.2rem;width:auto}
+header{background:linear-gradient(#fff,#ffe2c6)}
+.hero{width:100%;margin:0;padding-inline:max(1.25rem,calc(50% - 540px))}
+body>header.hero{padding-block:3rem}
+a:focus-visible{outline-color:#e87722}
+#about>p{max-width:780px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.5rem;margin-top:1.5rem}
+.photos div{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#fff;border:2px dashed #e87722;border-radius:14px}
+.photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.button{background:#fff;color:var(--ink);transition:background .2s,border-color .2s}
+.button:hover,.button:focus-visible{background:var(--orange);border-color:var(--orange)}
+.card:hover,.card:focus-visible{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+.cta{display:inline-block;margin-top:.75rem;padding:.35rem 1rem;border:1px solid var(--orange);border-radius:99px;color:var(--ink);transition:padding .2s,background .2s}
+.card:hover .cta,.card:focus-visible .cta{padding:.55rem 2rem;background:var(--orange)}
+@media(prefers-reduced-motion:reduce){.button,.cta{transition:none}}
+.fun{max-width:900px;padding:3rem 0}
+.snaps{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;margin:2.5rem 0}
+.snap{width:min(280px,100%);margin:0;padding:.75rem .75rem 1rem;background:#fff;color:#14213d;box-shadow:0 8px 20px #14213d26;transform:rotate(-3deg);transition:transform .2s;text-align:center}
+.snap:nth-child(even){transform:rotate(3deg)}.snap:hover{transform:none}
+.snap div{position:relative;aspect-ratio:1;display:grid;place-items:center;background:#ffe2c6}
+.snap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+details{background:#fff;border:2px solid var(--orange);border-radius:14px;padding:1rem 1.25rem;margin:.75rem 0}
+summary{cursor:pointer;font-weight:600}
+@media(prefers-reduced-motion:reduce){.snap{transition:none}}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="index.html"><img src="princeton.png" alt="Princeton University logo" onerror="this.remove()">Jessie Jiang</a><a href="index.html#projects">Projects</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>
+<main class="fun">
+<h1>About me</h1>
+<p>I'm a mechanical and aerospace engineering student at Princeton University interested in mechanical design, robotics, and building systems that address real-world challenges. Through research and student engineering teams, I've worked on projects ranging from a wave tank for studying microplastic transport to autonomous vehicles and aircraft systems.</p>
+<div class="snaps">
+<figure class="snap"><div><span>Add about1.jpg</span><img src="about1.jpg" alt="Jessie Jiang, photo 1" onerror="this.remove()"></div><figcaption>Caption 1</figcaption></figure>
+<figure class="snap"><div><span>Add about2.jpg</span><img src="about2.jpg" alt="Jessie Jiang, photo 2" onerror="this.remove()"></div><figcaption>Caption 2</figcaption></figure>
+<figure class="snap"><div><span>Add about3.jpg</span><img src="about3.jpg" alt="Jessie Jiang, photo 3" onerror="this.remove()"></div><figcaption>Caption 3</figcaption></figure>
+</div>
+<h2>Get to know me</h2>
+<details><summary>Outside of engineering, you’ll find me…</summary><p>Write your answer here.</p></details>
+<details><summary>My favorite spot in Philly is…</summary><p>Write your answer here.</p></details>
+<details><summary>Something I want to build someday…</summary><p>Write your answer here.</p></details>
+</main>
+<footer>Jessie Jiang · <a href="mailto:jj2922@princeton.edu">Contact</a></footer>
+</body>
+</html>
