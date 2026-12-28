@@ -1,148 +1,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jessie Jiang | Engineering Portfolio</title>
-<style>
-:root {
-  --text: #14213d;
-  --link: #843700;
-  --line: rgba(20, 33, 61, .22);
-  --orange: #f59b42;
-  --orange-light: #ffe2c6;
-  --nav: #111;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; color: var(--text);
-  font: 1.05rem/1.65 system-ui, sans-serif;
-  background: var(--orange);
-}
-nav {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem;
-  padding: .8rem 5vw; background: var(--nav);
-  border-bottom: 4px solid #e87722;
-}
-nav a { color: #fff; text-decoration: none; }
-nav .brand { margin-right: auto; font-weight: 700; font-style: italic; }
-.hero {
-  padding: 4rem 5vw 5rem; min-height: 45vh;
-  background: linear-gradient(#fffaf5, var(--orange-light) 55%, var(--orange));
-}
-h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.05; margin: 0 0 1rem; }
-main { width: min(100% - 10vw, 1100px); margin: 0 auto; padding: 2.5rem 0 4rem; }
-h2 { margin: 0 0 1rem; }
-.about-copy { max-width: 780px; }
-.project-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem; margin-top: 1.5rem;
-}
-.project-card {
-  display: block; min-height: 190px; padding: 1.4rem;
-  color: var(--text); text-decoration: none;
-  background: rgba(255,255,255,.32);
-  border: 1px solid rgba(20,33,61,.2); border-radius: 12px;
-  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
-}
-.project-card:hover, .project-card:focus-visible {
-  transform: translateY(-4px); background: rgba(255,255,255,.58);
-  box-shadow: 0 8px 22px rgba(20,33,61,.12);
-}
-.project-card:focus-visible, a:focus-visible { outline: 3px solid #14213d; outline-offset: 3px; }
-.project-card h3 { margin: 0 0 .4rem; font-size: 1.3rem; }
-.meta { margin: 0 0 .8rem; font-size: .94rem; opacity: .8; }
-.card-cta { display: inline-block; margin-top: .7rem; font-weight: 650; }
-.contact { border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 3rem; }
-a.inline-link { color: var(--link); }
-.detail-intro { max-width: 850px; }
-.detail-section { margin-top: 2.2rem; max-width: 850px; }
-.detail-section h2 { font-size: 1.35rem; }
-.back-link { display: inline-block; margin-bottom: 1.5rem; color: var(--link); font-weight: 650; }
-.detail-placeholder {
-  padding: 1rem 1.2rem; border-left: 3px solid rgba(20,33,61,.45);
-  background: rgba(255,255,255,.25);
-}
-footer { padding: 1.5rem 5vw; background: #111; color: white; }
-footer a { color: white; }
-@media (max-width: 700px) {
-  nav { gap: .8rem; padding-inline: 1rem; }
-  nav .brand { width: 100%; }
-  .hero { padding: 3rem 1.25rem; min-height: auto; }
-  main { width: calc(100% - 2.5rem); }
-  .project-grid { grid-template-columns: 1fr; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jessie Jiang | Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --placeholder: #f4f4f5;
+      --accent: #e77500; /* Princeton Orange */
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 3rem;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-brand img { height: 28px; }
+    .nav-links a {
+      margin-left: 1.75rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Preserved Hero & Headshot Spacing */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+    }
+    .hero-text h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+      letter-spacing: -0.02em;
+    }
+    .hero-text h1 em {
+      font-style: italic;
+      font-weight: 500;
+    }
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 0.4rem 0;
+    }
+    .hero-location {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .hero-photo {
+      width: 210px;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Section Headings */
+    section { margin-bottom: 4.5rem; }
+    h2 {
+      font-size: 1.6rem;
+      margin: 0 0 1.5rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* About Me + 3 Photo Spaces */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* Change to repeat(2, 1fr) for 2 photos */
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .photo-slot {
+      aspect-ratio: 4 / 3;
+      background: var(--placeholder);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      overflow: hidden;
+    }
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Sadie-Style Project Cards */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.75rem;
+    }
+    .project-card {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 2rem;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+    }
+    .project-card:hover .view-link {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--placeholder);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      overflow: hidden;
+    }
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .project-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 0.35rem 0;
+    }
+    .project-card h3 {
+      font-size: 1.35rem;
+      margin: 0 0 0.5rem 0;
+    }
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 0.85rem 0;
+    }
+    .view-link {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    /* Footer / Contact */
+    .contact-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .contact-links a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+    .contact-links a:hover { border-color: var(--accent); }
+
+    @media (max-width: 720px) {
+      .hero { flex-direction: column-reverse; text-align: center; }
+      .about-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; gap: 1rem; }
+    }
+  </style>
 </head>
 <body>
-<!-- NAVIGATION: update the # links if you rename section IDs. -->
-<nav>
-  <a class="brand" href="#home">Jessie Jiang</a>
-  <a href="#about">About</a>
-  <a href="#projects">Projects</a>
-  <a href="#contact">Contact</a>
-</nav>
 
-<!-- HERO / INTRO: your name and academic headline. -->
-<header class="hero" id="home">
-  <h1>Jessie Jiang</h1>
-  <p>Mechanical and Aerospace Engineering · Princeton University · Class of 2029</p>
-  <p>From Philadelphia, PA</p>
-</header>
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="princeton.png" alt="Princeton University">
+      <span>Jessie Jiang</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
 
-<main>
-  <!-- ABOUT: keep this brief (2–4 sentences); use it to introduce your interests. -->
-  <section id="about" class="about-copy">
+  <!-- Preserved Intro & Headshot Spacing -->
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Jessie <em>Jiang</em></h1>
+      <p class="hero-subtitle">Mechanical and Aerospace Engineering · Princeton University · Class of 2029</p>
+      <p class="hero-location">From Philadelphia, PA</p>
+    </div>
+    <img src="headshot1.jpeg" alt="Jessie Jiang" class="hero-photo">
+  </header>
+
+  <!-- About Me with 3 Photo Spaces -->
+  <section id="about">
     <h2>About Me</h2>
-    <p>I'm a mechanical and aerospace engineering student at Princeton University interested in mechanical design, robotics, and building systems that address real-world challenges. Through research and student engineering teams, I've worked on projects ranging from a wave tank for studying microplastic transport to autonomous vehicles and aircraft systems.</p>
-    <!-- Optional: add one sentence about what kind of internship, research, or collaboration you are looking for. -->
+    <p>
+      [Filler: Write 2–3 sentences about your engineering interests—such as autonomous robotics, fluid mechanics, and composite structures—plus what you enjoy building in the machine shop or doing outside class in Princeton and Philadelphia.]
+    </p>
+    <div class="about-grid">
+      <div class="photo-slot">
+        <!-- Replace with: <img src="about-1.jpg" alt="..."> -->
+        <span>Photo Space 1<br>(Machine shop / fabrication)</span>
+      </div>
+      <div class="photo-slot">
+        <!-- Replace with: <img src="about-2.jpg" alt="..."> -->
+        <span>Photo Space 2<br>(Robotics / club testing)</span>
+      </div>
+      <div class="photo-slot">
+        <!-- Replace with: <img src="about-3.jpg" alt="..."> -->
+        <span>Photo Space 3<br>(Optional — delete for 2 photos)</span>
+      </div>
+    </div>
   </section>
 
-  <!-- PROJECTS: each full card links to its own page in the /projects folder.
-       To add a project: duplicate a card and create a matching detail HTML file. -->
-  <section id="projects" style="margin-top:3.5rem;">
-    <h2>Selected Projects</h2>
-    <div class="project-grid">
+  <!-- Projects Overview (Sadie Lemmer Card Format) -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-list">
 
-      <a class="project-card" href="projects/crack-detecting-drone.html">
-        <h3>Crack-detecting drone</h3>
-        <p class="meta">Mechanical team lead · Robotics Club · September 2026–present</p>
-        <p>Developing a carbon-fiber quadrotor for AI-based structural crack detection.</p>
-        <span class="card-cta">Explore project →</span>
+      <a href="drone.html" class="project-card">
+        <div class="project-thumb">
+          <!-- Replace with: <img src="drone-card.jpg" alt="Crack-detecting drone"> -->
+          <span>[Drone CAD / Prototype Photo]</span>
+        </div>
+        <div>
+          <p class="project-meta">Mechanical Team Lead · Robotics Club · Sept 2026 – present</p>
+          <h3>Crack-Detecting Drone</h3>
+          <p class="project-desc">Leading a 7-person team developing a carbon-fiber quadrotor for AI-based structural crack detection, featuring a waterjet-fabricated airframe designed in Fusion.</p>
+          <span class="view-link">View project &rarr;</span>
+        </div>
       </a>
 
-      <a class="project-card" href="projects/microplastic-wave-tank.html">
-        <h3>Microplastic-transport wave tank</h3>
-        <p class="meta">Research intern · DiBenedetto Fluids Lab · June–July 2026</p>
-        <p>Redesigned wave-tank components and developed synchronized dual-motor control.</p>
-        <span class="card-cta">Explore project →</span>
+      <a href="wave-tank.html" class="project-card">
+        <div class="project-thumb">
+          <!-- Replace with: <img src="wave-tank-card.jpg" alt="Microplastic-transport wave tank"> -->
+          <span>[Wave Tank Setup Photo]</span>
+        </div>
+        <div>
+          <p class="project-meta">Research Intern · DiBenedetto Fluids Lab · June – July 2026</p>
+          <h3>Microplastic-Transport Wave Tank</h3>
+          <p class="project-desc">Redesigned undulator and double-helix rod components and built Raspberry Pi and Pico dual-motor control, raising max frequency by 33% within 0.2 Hz accuracy.</p>
+          <span class="view-link">View project &rarr;</span>
+        </div>
       </a>
 
-      <a class="project-card" href="projects/autonomous-rover.html">
-        <h3>Autonomous rover</h3>
-        <p class="meta">Mechanical team member · Rover Club · September 2025–present</p>
-        <p>Modeling chassis and arm components for the University Rover Challenge.</p>
-        <span class="card-cta">Explore project →</span>
+      <a href="rover.html" class="project-card">
+        <div class="project-thumb">
+          <!-- Replace with: <img src="rover-card.jpg" alt="Autonomous rover"> -->
+          <span>[Rover CAD / Chassis Photo]</span>
+        </div>
+        <div>
+          <p class="project-meta">Mechanical Team Member · Rover Club · Sept 2025 – present</p>
+          <h3>Autonomous Rover</h3>
+          <p class="project-desc">Modeling the chassis and robotic arm in Fusion for the University Rover Challenge and building a sensor frame for machine learning training.</p>
+          <span class="view-link">View project &rarr;</span>
+        </div>
       </a>
 
-      <a class="project-card" href="projects/electric-speedboat.html">
-        <h3>Electric speedboat</h3>
-        <p class="meta">Mechanical team member · Princeton Electric Speedboating · November 2026–present</p>
-        <p>Designing a load-bearing boarding step plate and cockpit components.</p>
-        <span class="card-cta">Explore project →</span>
+      <a href="speedboat.html" class="project-card">
+        <div class="project-thumb">
+          <!-- Replace with: <img src="speedboat-card.jpg" alt="Electric speedboat"> -->
+          <span>[Speedboat Hardware Photo]</span>
+        </div>
+        <div>
+          <p class="project-meta">Mechanical Team Member · Princeton Electric Speedboating · Nov 2026 – present</p>
+          <h3>Electric Speedboat</h3>
+          <p class="project-desc">Leading the design of a load-bearing boarding step plate, modeling a cockpit air tank holder, and assisting with hull installation.</p>
+          <span class="view-link">View project &rarr;</span>
+        </div>
       </a>
 
     </div>
   </section>
 
-  <!-- CONTACT: replace or add links as needed. -->
-  <section id="contact" class="contact">
+  <section id="contact">
     <h2>Contact</h2>
-    <p><a class="inline-link" href="mailto:jj2922@princeton.edu">jj2922@princeton.edu</a></p>
-    <p><a class="inline-link" href="https://www.linkedin.com/in/jessie-jiang09/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <div class="contact-links">
+      <a href="mailto:jj2922@princeton.edu">jj2922@princeton.edu</a>
+      <a href="#" target="_blank">LinkedIn</a>
+    </div>
   </section>
-</main>
-<footer>Jessie Jiang · Engineering Portfolio</footer>
+
 </body>
 </html>
+
