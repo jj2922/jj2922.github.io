@@ -5,104 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jessie Jiang | Engineering Portfolio</title>
 <style>
-  :root { color-scheme: light dark; --bg:#f4f7fb; --text:#14213d; --link:#a84300; --line:#c5d0e0; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0f1a30; --text:#e7edf7; --link:#ff9a4d; --line:#2c3d5e; } }
-  html { scroll-behavior:smooth; }
-  body { margin:0 auto; max-width:54rem; padding:1.25rem; background:var(--bg); color:var(--text); font:1.05rem/1.6 system-ui,sans-serif; }
-  nav { display:flex; flex-wrap:wrap; gap:1.25rem; justify-content:flex-end; }
-  a { color:var(--link); }
-  header { padding:3.5rem 0 1rem; }
-  h1 { font-size:clamp(2.8rem,11vw,5.5rem); line-height:1; margin:0 0 1rem; }
-  svg { display:block; width:100%; height:2.5rem; fill:none; stroke:#e87722; stroke-width:3; }
-  section { padding-top:2rem; }
-  article { border-top:1px solid var(--line); padding:.5rem 0 1rem; }
-  h3 { margin:.5rem 0 0; }
-  .when { margin:0; font-size:.95rem; opacity:.8; }
-  img { max-width:100%; }
-  .photo { width:12rem; height:12rem; object-fit:cover; border-radius:50%; }
-  nav a[aria-current] { font-weight:bold; text-decoration-thickness:3px; }
-  [hidden] { display:none !important; }
-
-  body { max-width:none; padding:0; }
-  nav { align-items:center; background:#111; padding:.8rem 5vw; border-bottom:4px solid #e87722; }
-  nav a { color:#fff; text-decoration:none; }
-  .brand { margin-right:auto; font:italic bold 1.3rem system-ui,sans-serif; }
-  .brand b { color:#e87722; font:bold 2rem Georgia,serif; margin-right:.6rem; }
-  
-  /* header { position:relative; display:flex; flex-wrap:wrap; gap:2rem; align-items:center; justify-content:space-between; padding:4rem 5vw 7rem; min-height:65vh; color:#fff; background:linear-gradient(#0c1024,#3b2b52 50%,#a4502f); }
-  header svg { position:absolute; left:0; bottom:0; height:6rem; stroke:#ffc58f; } */
-
-header {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4rem 5vw 7rem;
-    min-height: 65vh;
-    color: #121212;
-    background: linear-gradient(#fffaf5, #ffe2c6 55%, #f59b42);
-  }
-
-  header svg {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 6rem;
-    stroke: #121212;
-  }
-
-  h1 { font-style:italic; letter-spacing:-.03em; }
-  .buttons { display:flex; flex-wrap:wrap; gap:.8rem; }
-  .buttons a { color:#fff; border:2px solid #fff; border-radius:2rem; padding:.5rem 1.3rem; text-decoration:none; position:relative; }
-  .photo { width:min(18rem,80vw); height:22rem; border-radius:10rem 10rem .4rem .4rem; border:8px solid #111; position:relative; }
-  section { max-width:54rem; margin:auto; padding:2rem 1.25rem; }
-  .brand { display:flex; align-items:center; gap:.6rem; }
-  .logo { height:2.5rem; width:auto; }
+:root {
+  --text: #14213d;
+  --link: #843700;
+  --line: rgba(20, 33, 61, .22);
+  --orange: #f59b42;
+  --orange-light: #ffe2c6;
+  --nav: #111;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text);
+  font: 1.05rem/1.65 system-ui, sans-serif;
+  background: var(--orange);
+}
+nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem;
+  padding: .8rem 5vw; background: var(--nav);
+  border-bottom: 4px solid #e87722;
+}
+nav a { color: #fff; text-decoration: none; }
+nav .brand { margin-right: auto; font-weight: 700; font-style: italic; }
+.hero {
+  padding: 4rem 5vw 5rem; min-height: 45vh;
+  background: linear-gradient(#fffaf5, var(--orange-light) 55%, var(--orange));
+}
+h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.05; margin: 0 0 1rem; }
+main { width: min(100% - 10vw, 1100px); margin: 0 auto; padding: 2.5rem 0 4rem; }
+h2 { margin: 0 0 1rem; }
+.about-copy { max-width: 780px; }
+.project-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem; margin-top: 1.5rem;
+}
+.project-card {
+  display: block; min-height: 190px; padding: 1.4rem;
+  color: var(--text); text-decoration: none;
+  background: rgba(255,255,255,.32);
+  border: 1px solid rgba(20,33,61,.2); border-radius: 12px;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.project-card:hover, .project-card:focus-visible {
+  transform: translateY(-4px); background: rgba(255,255,255,.58);
+  box-shadow: 0 8px 22px rgba(20,33,61,.12);
+}
+.project-card:focus-visible, a:focus-visible { outline: 3px solid #14213d; outline-offset: 3px; }
+.project-card h3 { margin: 0 0 .4rem; font-size: 1.3rem; }
+.meta { margin: 0 0 .8rem; font-size: .94rem; opacity: .8; }
+.card-cta { display: inline-block; margin-top: .7rem; font-weight: 650; }
+.contact { border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 3rem; }
+a.inline-link { color: var(--link); }
+.detail-intro { max-width: 850px; }
+.detail-section { margin-top: 2.2rem; max-width: 850px; }
+.detail-section h2 { font-size: 1.35rem; }
+.back-link { display: inline-block; margin-bottom: 1.5rem; color: var(--link); font-weight: 650; }
+.detail-placeholder {
+  padding: 1rem 1.2rem; border-left: 3px solid rgba(20,33,61,.45);
+  background: rgba(255,255,255,.25);
+}
+footer { padding: 1.5rem 5vw; background: #111; color: white; }
+footer a { color: white; }
+@media (max-width: 700px) {
+  nav { gap: .8rem; padding-inline: 1rem; }
+  nav .brand { width: 100%; }
+  .hero { padding: 3rem 1.25rem; min-height: auto; }
+  main { width: calc(100% - 2.5rem); }
+  .project-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
-<nav><a class="brand" href="#home"><img class="logo" src="princeton.png" alt="" onerror="this.remove()">Jessie Jiang</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-<header id="home">
-  <div>
-    <h1>Jessie Jiang</h1>
-    <p>Mechanical and Aerospace Engineering · Princeton University · Class of 2029</p>
-    <p>From Philadelphia, PA</p>
-  </div>
-  <img class="photo" src="headshot1.jpeg" alt="Jessie Jiang" onerror="this.remove()">
-  <svg viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50Q50 30 100 50T200 50T300 50T400 50T500 50T600 50T700 50T800 50M0 68Q50 52 100 68T200 68T300 68T400 68T500 68T600 68T700 68T800 68"/><path d="M590 18h50M615 18v10M600 28h30M580 14h22M628 14h22"/></svg>
+<!-- NAVIGATION: update the # links if you rename section IDs. -->
+<nav>
+  <a class="brand" href="#home">Jessie Jiang</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO / INTRO: your name and academic headline. -->
+<header class="hero" id="home">
+  <h1>Jessie Jiang</h1>
+  <p>Mechanical and Aerospace Engineering · Princeton University · Class of 2029</p>
+  <p>From Philadelphia, PA</p>
 </header>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <article>
-    <h3>Crack-detecting drone</h3>
-    <p class="when">Mechanical team lead, Robotics Club, September 2026 to present</p>
-    <p>I lead a 7-person team developing a carbon-fiber quadrotor for AI-based structural crack detection. I design a mass-optimized airframe in Fusion for waterjet fabrication, 3D-printed a preliminary design, and coordinate with the electrical and software teams.</p>
-  </article>
-  <article>
-    <h3>Microplastic-transport wave tank</h3>
-    <p class="when">Research intern, DiBenedetto Fluids Lab, June to July 2026</p>
-    <p>I redesigned undulator and double-helix rod components and developed Raspberry Pi and Pico dual-motor control, holding the frequency difference within 0.2 Hz under typical loads (0.5 Hz peak). Mechanical changes raised maximum frequency by 33%.</p>
-    <p><a href="HMEI2026_Presentation.pdf" target="_blank">View my HMEI presentation (PDF)</a></p>
-  </article>
-  <article>
-    <h3>Autonomous rover</h3>
-    <p class="when">Mechanical team member, Rover Club, September 2025 to present</p>
-    <p>For the University Rover Challenge, I model the chassis and arm in Fusion and analyze them against terrain and mobility needs. I built a frame the software team uses to train machine learning algorithms.</p>
-  </article>
-  <article>
-    <h3>Electric speedboat</h3>
-    <p class="when">Mechanical team member, Princeton Electric Speedboating, November 2026 to present</p>
-    <p>I lead the design of a load-bearing boarding step plate, model a cockpit air tank holder and help with installation on the boat.</p>
-  </article>
-</section>
+<main>
+  <!-- ABOUT: keep this brief (2–4 sentences); use it to introduce your interests. -->
+  <section id="about" class="about-copy">
+    <h2>About Me</h2>
+    <p>I'm a mechanical and aerospace engineering student at Princeton University interested in mechanical design, robotics, and building systems that address real-world challenges. Through research and student engineering teams, I've worked on projects ranging from a wave tank for studying microplastic transport to autonomous vehicles and aircraft systems.</p>
+    <!-- Optional: add one sentence about what kind of internship, research, or collaboration you are looking for. -->
+  </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <p><a href="mailto:jj2922@princeton.edu">jj2922@princeton.edu</a></p>
-  <p><a href="https://www.linkedin.com/in/jessie-jiang09/">LinkedIn</a></p>
-</section>
+  <!-- PROJECTS: each full card links to its own page in the /projects folder.
+       To add a project: duplicate a card and create a matching detail HTML file. -->
+  <section id="projects" style="margin-top:3.5rem;">
+    <h2>Selected Projects</h2>
+    <div class="project-grid">
+
+      <a class="project-card" href="projects/crack-detecting-drone.html">
+        <h3>Crack-detecting drone</h3>
+        <p class="meta">Mechanical team lead · Robotics Club · September 2026–present</p>
+        <p>Developing a carbon-fiber quadrotor for AI-based structural crack detection.</p>
+        <span class="card-cta">Explore project →</span>
+      </a>
+
+      <a class="project-card" href="projects/microplastic-wave-tank.html">
+        <h3>Microplastic-transport wave tank</h3>
+        <p class="meta">Research intern · DiBenedetto Fluids Lab · June–July 2026</p>
+        <p>Redesigned wave-tank components and developed synchronized dual-motor control.</p>
+        <span class="card-cta">Explore project →</span>
+      </a>
+
+      <a class="project-card" href="projects/autonomous-rover.html">
+        <h3>Autonomous rover</h3>
+        <p class="meta">Mechanical team member · Rover Club · September 2025–present</p>
+        <p>Modeling chassis and arm components for the University Rover Challenge.</p>
+        <span class="card-cta">Explore project →</span>
+      </a>
+
+      <a class="project-card" href="projects/electric-speedboat.html">
+        <h3>Electric speedboat</h3>
+        <p class="meta">Mechanical team member · Princeton Electric Speedboating · November 2026–present</p>
+        <p>Designing a load-bearing boarding step plate and cockpit components.</p>
+        <span class="card-cta">Explore project →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- CONTACT: replace or add links as needed. -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p><a class="inline-link" href="mailto:jj2922@princeton.edu">jj2922@princeton.edu</a></p>
+    <p><a class="inline-link" href="https://www.linkedin.com/in/jessie-jiang09/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </section>
+</main>
+<footer>Jessie Jiang · Engineering Portfolio</footer>
 </body>
 </html>

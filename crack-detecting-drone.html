@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crack-detecting drone | Jessie Jiang</title>
+<style>
+:root {
+  --text: #14213d;
+  --link: #843700;
+  --line: rgba(20, 33, 61, .22);
+  --orange: #f59b42;
+  --orange-light: #ffe2c6;
+  --nav: #111;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text);
+  font: 1.05rem/1.65 system-ui, sans-serif;
+  background: var(--orange);
+}
+nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem;
+  padding: .8rem 5vw; background: var(--nav);
+  border-bottom: 4px solid #e87722;
+}
+nav a { color: #fff; text-decoration: none; }
+nav .brand { margin-right: auto; font-weight: 700; font-style: italic; }
+.hero {
+  padding: 4rem 5vw 5rem; min-height: 45vh;
+  background: linear-gradient(#fffaf5, var(--orange-light) 55%, var(--orange));
+}
+h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.05; margin: 0 0 1rem; }
+main { width: min(100% - 10vw, 1100px); margin: 0 auto; padding: 2.5rem 0 4rem; }
+h2 { margin: 0 0 1rem; }
+.about-copy { max-width: 780px; }
+.project-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem; margin-top: 1.5rem;
+}
+.project-card {
+  display: block; min-height: 190px; padding: 1.4rem;
+  color: var(--text); text-decoration: none;
+  background: rgba(255,255,255,.32);
+  border: 1px solid rgba(20,33,61,.2); border-radius: 12px;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.project-card:hover, .project-card:focus-visible {
+  transform: translateY(-4px); background: rgba(255,255,255,.58);
+  box-shadow: 0 8px 22px rgba(20,33,61,.12);
+}
+.project-card:focus-visible, a:focus-visible { outline: 3px solid #14213d; outline-offset: 3px; }
+.project-card h3 { margin: 0 0 .4rem; font-size: 1.3rem; }
+.meta { margin: 0 0 .8rem; font-size: .94rem; opacity: .8; }
+.card-cta { display: inline-block; margin-top: .7rem; font-weight: 650; }
+.contact { border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 3rem; }
+a.inline-link { color: var(--link); }
+.detail-intro { max-width: 850px; }
+.detail-section { margin-top: 2.2rem; max-width: 850px; }
+.detail-section h2 { font-size: 1.35rem; }
+.back-link { display: inline-block; margin-bottom: 1.5rem; color: var(--link); font-weight: 650; }
+.detail-placeholder {
+  padding: 1rem 1.2rem; border-left: 3px solid rgba(20,33,61,.45);
+  background: rgba(255,255,255,.25);
+}
+footer { padding: 1.5rem 5vw; background: #111; color: white; }
+footer a { color: white; }
+@media (max-width: 700px) {
+  nav { gap: .8rem; padding-inline: 1rem; }
+  nav .brand { width: 100%; }
+  .hero { padding: 3rem 1.25rem; min-height: auto; }
+  main { width: calc(100% - 2.5rem); }
+  .project-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<!-- The same navigation and color palette are shared across all project pages. -->
+<nav>
+  <a class="brand" href="../index.html">Jessie Jiang</a>
+  <a href="../index.html#about">About</a>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../index.html#contact">Contact</a>
+</nav>
+<header class="hero">
+  <a class="back-link" href="../index.html#projects">← Back to all projects</a>
+  <h1>Crack-detecting drone</h1>
+  <p>Mechanical team lead · Robotics Club · September 2026–present</p>
+</header>
+<main>
+  <section class="detail-intro">
+    <h2>Project overview</h2>
+    <p>I lead a 7-person team developing a carbon-fiber quadrotor for AI-based structural crack detection. I design a mass-optimized airframe in Fusion for waterjet fabrication, 3D-printed a preliminary design, and coordinate with the electrical and software teams.</p>
+    
+  </section>
+  <section class="detail-section">
+    <h2>Airframe design</h2>
+    <div class="detail-placeholder">
+      <!-- REPLACE THIS NOTE with your own technical details, images, and results.
+           Example image: <img src="../images/my-cad-model.png" alt="CAD model"
+           style="width:100%;height:auto;border-radius:8px;"> -->
+      <p>Add your CAD screenshots, frame iterations, weight targets, fabrication details, and photos of the prototype here.</p>
+    </div>
+  </section>
+  <p style="margin-top:2.5rem;"><a class="back-link" href="../index.html#projects">← Back to all projects</a></p>
+</main>
+<footer>Jessie Jiang · <a href="mailto:jj2922@princeton.edu">Contact</a></footer>
+</body>
+</html>
