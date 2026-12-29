@@ -17,7 +17,7 @@ main{width:min(1080px,100% - 2.5rem);margin:0 auto}
 h1,h2,h3{font-family:Georgia,serif;line-height:1.15}
 h1{font-size:clamp(2.8rem,8vw,5.5rem);font-style:italic;letter-spacing:-.03em;margin:0 0 1rem}
 h2{font-size:2rem;margin:0 0 1.25rem}h3{margin:.25rem 0 .5rem}
-.hero{position:relative;z-index:0;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;min-height:65vh;padding:4rem max(1.25rem,calc(50% - 540px)) 12rem;background:linear-gradient(#fffaf5,#ffe2c6 55%,#f59b42)}
+.hero{position:relative;z-index:0;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;min-height:65vh;padding:4rem max(1.25rem,calc(50% - 540px)) 8rem;background:linear-gradient(#fffaf5,#ffe2c6 55%,#f59b42)}
 .hero>div{flex:1 1 20rem}.headshot{--w:min(18rem,80vw);position:relative;flex:0 0 auto;margin:0}
 .headshot img{display:block;position:relative;width:var(--w);height:22rem;object-fit:cover;border:8px solid #111;border-radius:10rem 10rem .4rem .4rem}
 .gears{position:absolute;z-index:-1;right:0;bottom:2.5rem;width:68%;fill:none;stroke:#121212;stroke-width:3;stroke-linejoin:round}
@@ -27,16 +27,18 @@ h2{font-size:2rem;margin:0 0 1.25rem}h3{margin:.25rem 0 .5rem}
 .button{display:inline-block;margin:.5rem .5rem 0 0;padding:.5rem 1.25rem;border:1px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;transition:background .2s,border-color .2s}
 .button:hover,.button:focus-visible{background:var(--orange);border-color:var(--orange)}
 section{padding:3rem 0;border-top:1px solid var(--line)}#projects{border-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
 .card{display:block;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
 .card:hover,.card:focus-visible{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}
-.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.shot{position:relative;aspect-ratio:4/3;display:grid;place-items:center;margin:.75rem;border:2px dashed var(--orange);border-radius:10px;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card div{padding:1.25rem}.card p{margin:.25rem 0}.meta{font-size:.9rem;opacity:.75}
 .cta{display:inline-block;margin-top:.75rem;padding:.35rem 1rem;border:1px solid var(--orange);border-radius:99px;font-weight:600;transition:padding .2s,background .2s}
 .card:hover .cta,.card:focus-visible .cta{padding:.55rem 2rem;background:var(--orange)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:.5rem 0}
 button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.1rem 1rem}
 footer{padding:2rem 1.25rem;text-align:center;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.button,.cta{transition:none}}
 </style>
 </head>
@@ -68,14 +70,14 @@ footer{padding:2rem 1.25rem;text-align:center;border-top:1px solid var(--line);f
 </header>
 <main>
 <section id="projects"><h2>Projects</h2><div class="grid">
-<a class="card" href="crack-detecting-drone.html"><figure style="margin:0"><img src="drone.jpg" alt="Crack-detecting drone" onerror="this.parentNode.remove()"></figure><div>
-<p class="meta">Mechanical team lead · Robotics Club · September 2026–present</p><h3>Crack-detecting drone</h3><p>Developing a carbon-fiber quadrotor for AI-based structural crack detection.</p><span class="cta">View project →</span></div></a>
-<a class="card" href="microplastic-wave-tank.html"><figure style="margin:0"><img src="wavetank.jpg" alt="Microplastic-transport wave tank" onerror="this.parentNode.remove()"></figure><div>
+<a class="card" href="microplastic-wave-tank.html"><figure class="shot"><span>Add photo: wavetank.jpg</span><img src="wavetank.jpg" alt="Microplastic-transport wave tank" onerror="this.remove()"></figure><div>
 <p class="meta">Research intern · DiBenedetto Fluids Lab · June–July 2026</p><h3>Microplastic-transport wave tank</h3><p>Redesigned wave-tank components and developed synchronized dual-motor control.</p><span class="cta">View project →</span></div></a>
-<a class="card" href="autonomous-rover.html"><figure style="margin:0"><img src="rover.jpg" alt="Autonomous rover" onerror="this.parentNode.remove()"></figure><div>
-<p class="meta">Mechanical team member · Rover Club · September 2025–present</p><h3>Autonomous rover</h3><p>Modeling chassis and arm components for the University Rover Challenge.</p><span class="cta">View project →</span></div></a>
-<a class="card" href="electric-speedboat.html"><figure style="margin:0"><img src="speedboat.jpg" alt="Electric speedboat" onerror="this.parentNode.remove()"></figure><div>
-<p class="meta">Mechanical team member · Princeton Electric Speedboating · November 2026–present</p><h3>Electric speedboat</h3><p>Designing a load-bearing boarding step plate and cockpit components.</p><span class="cta">View project →</span></div></a>
+<a class="card" href="crack-detecting-drone.html"><figure class="shot"><span>Add photo: drone.jpg</span><img src="drone.jpg" alt="Crack-detecting drone" onerror="this.remove()"></figure><div>
+<p class="meta">Mechanical team lead · Robotics Club · September 2026–present</p><h3>Crack-detecting drone</h3><p>Developing a carbon-fiber quadrotor for AI-based structural crack detection.</p><span class="cta">View project →</span></div></a>
+<a class="card" href="wing.html"><figure class="shot"><span>Add photo: wing.jpg</span><img src="wing.jpg" alt="Wing built for engineering design class" onerror="this.remove()"></figure><div>
+<p class="meta">MAE 321 Engineering Design · Group project</p><h3>Wing design</h3><p>Made a wing with my group for MAE 321 Engineering Design.</p><span class="cta">View project →</span></div></a>
+<a class="card" href="weight-rack.html"><figure class="shot"><span>Add photo: rack.jpg</span><img src="rack.jpg" alt="Weight rack" onerror="this.remove()"></figure><div>
+<p class="meta">Personal project</p><h3>Weight rack</h3><p>A weight rack I made as a personal project.</p><span class="cta">View project →</span></div></a>
 </div></section>
 <section id="contact"><h2>Contact</h2>
 <div class="row"><span>Email</span><a href="mailto:jj2922@princeton.edu">jj2922@princeton.edu</a><button onclick="navigator.clipboard.writeText('jj2922@princeton.edu').then(()=>this.textContent='Copied')">Copy</button></div>
