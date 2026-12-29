@@ -38,6 +38,12 @@ header{background:linear-gradient(#fff,#ffe2c6)}
 .hero{width:100%;margin:0;padding-inline:max(1.25rem,calc(50% - 540px))}
 body>header.hero{padding-block:3rem}
 a:focus-visible{outline-color:#e87722}
+main>section.work{max-width:none}
+.entry{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.photo,.info{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.25rem}
+.photo{position:relative;display:grid;place-items:center;min-height:16rem;border:2px dashed #e87722;overflow:hidden;margin:0}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+@media(max-width:700px){.entry{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -51,7 +57,7 @@ a:focus-visible{outline-color:#e87722}
 <header class="hero">
   <a class="back-link" href="index.html#projects">← Back to all projects</a>
   <h1>Microplastic-transport wave tank</h1>
-  <p>Research intern · DiBenedetto Fluids Lab · June–July 2026</p>
+  <p>Internship · DiBenedetto Fluids Lab · June–July 2026</p>
 </header>
 <main>
   <section class="detail-intro">
@@ -59,13 +65,31 @@ a:focus-visible{outline-color:#e87722}
     <p>I redesigned undulator and double-helix rod components and developed Raspberry Pi and Pico dual-motor control, holding the frequency difference within 0.2 Hz under typical loads (0.5 Hz peak). Mechanical changes raised maximum frequency by 33%.</p>
     <p><a class="inline-link" href="HMEI2026_Presentation.pdf" target="_blank" rel="noopener">View my HMEI presentation (PDF) →</a></p>
   </section>
-  <section class="detail-section">
-    <h2>Experimental setup and controls</h2>
-    <div class="detail-placeholder">
-      <!-- REPLACE THIS NOTE with your own technical details, images, and results.
-           Example image: <img src="my-cad-model.png" alt="CAD model"
-           style="width:100%;height:auto;border-radius:8px;"> -->
-      <p>Add photos or diagrams of the wave tank, undulator mechanism, motor-control architecture, testing process, and results here.</p>
+  <section class="work">
+    <h2>Project work</h2>
+    <!-- Box 1: change the title and text. Add wavetank-1.jpg to your folder. -->
+    <div class="entry">
+      <figure class="photo"><span>Add photo: wavetank-1.jpg</span><img src="wavetank-1.jpg" alt="Microplastic-transport wave tank photo 1" onerror="this.remove()"></figure>
+      <div class="info">
+        <h3>Section 1 title</h3>
+        <p>Add your description here.</p>
+      </div>
+    </div>
+    <!-- Box 2: change the title and text. Add wavetank-2.jpg to your folder. -->
+    <div class="entry">
+      <figure class="photo"><span>Add photo: wavetank-2.jpg</span><img src="wavetank-2.jpg" alt="Microplastic-transport wave tank photo 2" onerror="this.remove()"></figure>
+      <div class="info">
+        <h3>Section 2 title</h3>
+        <p>Add your description here.</p>
+      </div>
+    </div>
+    <!-- Box 3: change the title and text. Add wavetank-3.jpg to your folder. -->
+    <div class="entry">
+      <figure class="photo"><span>Add photo: wavetank-3.jpg</span><img src="wavetank-3.jpg" alt="Microplastic-transport wave tank photo 3" onerror="this.remove()"></figure>
+      <div class="info">
+        <h3>Section 3 title</h3>
+        <p>Add your description here.</p>
+      </div>
     </div>
   </section>
   <p style="margin-top:2.5rem;"><a class="back-link" href="index.html#projects">← Back to all projects</a></p>
