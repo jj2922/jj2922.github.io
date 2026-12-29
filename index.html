@@ -6,83 +6,57 @@
 <title>Jessie Jiang | Engineering Portfolio</title>
 <link rel="icon" type="image/png" href="princeton.png">
 <style>
-:root{--ink:#14213d;--accent:#843700;--orange:#e87722;--bg:#fffaf5;--card:#fff;--line:#eadbcb}
+:root{--ink:#14213d;--accent:#843700;--orange:#e87722;--card:#fff;--line:#eadbcb}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 system-ui,sans-serif}
+body{margin:0;background:#ffe2c6;color:var(--ink);font:1.05rem/1.65 system-ui,sans-serif}
 a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding:1rem max(1.25rem,calc(50% - 540px));background:var(--bg);border-bottom:1px solid var(--line)}
-nav a{color:var(--ink);text-decoration:none}nav .brand{margin-right:auto;font-weight:700}
-main,.hero{width:min(1080px,100% - 2.5rem);margin:0 auto}
-.hero{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:2rem;padding:5rem 0 4rem}
+a:focus-visible{outline-color:var(--orange)}
+nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding:1rem max(1.25rem,calc(50% - 540px));background:#000;border-bottom:4px solid var(--orange)}
+nav a{color:#fff;text-decoration:none}nav .brand{display:flex;align-items:center;gap:.6rem;margin-right:auto;font-weight:700}nav .brand img{height:2.2rem;width:auto}
+main{width:min(1080px,100% - 2.5rem);margin:0 auto}
 h1,h2,h3{font-family:Georgia,serif;line-height:1.15}
-h1{font-size:clamp(2.8rem,8vw,5.5rem);margin:0 0 1rem}h1 em{color:var(--orange)}
+h1{font-size:clamp(2.8rem,8vw,5.5rem);font-style:italic;letter-spacing:-.03em;margin:0 0 1rem}
 h2{font-size:2rem;margin:0 0 1.25rem}h3{margin:.25rem 0 .5rem}
-.headshot img{width:min(300px,70vw);aspect-ratio:4/5;object-fit:cover;border-radius:160px 160px 12px 12px}
-.button{display:inline-block;margin:.5rem .5rem 0 0;padding:.5rem 1.25rem;border:1px solid var(--ink);border-radius:99px;color:var(--ink);text-decoration:none}
-.button.main{background:var(--ink);color:#fff}
-section{padding:3rem 0;border-top:1px solid var(--line)}
+.hero{position:relative;z-index:0;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;min-height:65vh;padding:4rem max(1.25rem,calc(50% - 540px)) 7rem;background:linear-gradient(#fffaf5,#ffe2c6 55%,#f59b42)}
+.hero>div{flex:1 1 20rem}.headshot{flex:0 0 auto;margin:0}
+.headshot img{display:block;width:min(18rem,80vw);height:22rem;object-fit:cover;border:8px solid #111;border-radius:10rem 10rem .4rem .4rem}
+.gears{position:absolute;z-index:-1;top:1rem;right:1rem;height:calc(100% - 2rem);aspect-ratio:1;max-width:calc(100% - 2rem);fill:none;stroke:#121212;stroke-width:3;stroke-linejoin:round}
+.gears *{vector-effect:non-scaling-stroke}
+@media(max-width:700px){.gears{opacity:.15}}
+.wave{position:absolute;left:0;bottom:0;width:100%;height:6rem;fill:none;stroke:#121212;stroke-width:3}
+.button{display:inline-block;margin:.5rem .5rem 0 0;padding:.5rem 1.25rem;border:1px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;transition:background .2s,border-color .2s}
+.button:hover,.button:focus-visible{background:var(--orange);border-color:var(--orange)}
+section{padding:3rem 0;border-top:1px solid var(--line)}#projects{border-top:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1.5rem}
 .card{display:block;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
-.card:hover{border-color:var(--orange)}.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.card div{padding:1.25rem}.card p{margin:.25rem 0}.meta{font-size:.9rem;opacity:.75}.cta{color:var(--accent);font-weight:600}
+.card:hover,.card:focus-visible{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{padding:1.25rem}.card p{margin:.25rem 0}.meta{font-size:.9rem;opacity:.75}
+.cta{display:inline-block;margin-top:.75rem;padding:.35rem 1rem;border:1px solid var(--orange);border-radius:99px;font-weight:600;transition:padding .2s,background .2s}
+.card:hover .cta,.card:focus-visible .cta{padding:.55rem 2rem;background:var(--orange)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:.5rem 0}
 button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.1rem 1rem}
-body>header.hero{display:block}
-.detail-section{margin-top:1rem}.detail-intro{border:0;padding-top:0}
-main>section,main>p{max-width:850px}#projects,#about,#contact{max-width:none}
-.detail-placeholder{padding:1rem 1.25rem;background:var(--card);border:1px dashed var(--line);border-radius:12px}
 footer{padding:2rem 1.25rem;text-align:center;border-top:1px solid var(--line);font-size:.9rem}
-body{background:#ffe2c6}
-nav{background:#000;border-bottom:4px solid #e87722;align-items:center}
-nav a{color:#fff}nav .brand{display:flex;align-items:center;gap:.6rem}nav .brand img{height:2.2rem;width:auto}
-header{background:linear-gradient(#fff,#ffe2c6)}
-.hero{width:100%;margin:0;padding-inline:max(1.25rem,calc(50% - 540px))}
-body>header.hero{padding-block:3rem}
-a:focus-visible{outline-color:#e87722}
-#about>p{max-width:780px}
-.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.5rem;margin-top:1.5rem}
-.photos div{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#fff;border:2px dashed #e87722;border-radius:14px}
-.photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.button{background:#fff;color:var(--ink);transition:background .2s,border-color .2s}
-.button:hover,.button:focus-visible{background:var(--orange);border-color:var(--orange)}
-.card:hover,.card:focus-visible{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}
-.cta{display:inline-block;margin-top:.75rem;padding:.35rem 1rem;border:1px solid var(--orange);border-radius:99px;color:var(--ink);transition:padding .2s,background .2s}
-.card:hover .cta,.card:focus-visible .cta{padding:.55rem 2rem;background:var(--orange)}
 @media(prefers-reduced-motion:reduce){.button,.cta{transition:none}}
-body>header.hero{position:relative;flex-wrap:wrap;min-height:65vh;padding-block:4rem 7rem;background:linear-gradient(#fffaf5,#ffe2c6 55%,#f59b42)}
-.hero h1{font-style:italic;letter-spacing:-.03em}
-.headshot img{display:block;width:min(18rem,80vw);height:22rem;aspect-ratio:auto;border:8px solid #111;border-radius:10rem 10rem .4rem .4rem}
-.wave{position:absolute;left:0;bottom:0;width:100%;height:6rem;fill:none;stroke:#121212;stroke-width:3}
-#projects{border-top:0}
-body>header.hero{display:flex;align-items:center;justify-content:space-between;gap:2rem}
-.hero>div{flex:1 1 20rem}.hero>figure{flex:0 0 auto}
-  body>header.hero{overflow:hidden}
-.headshot{position:relative;z-index:0}
-.gears{position:absolute;z-index:-1;width:22rem;height:22rem;right:-4rem;bottom:-4rem;fill:none;stroke:#121212;stroke-width:3}
 </style>
 </head>
 <body id="top">
 <nav><a class="brand" href="#top"><img src="princeton.png" alt="Princeton University logo" onerror="this.remove()">Jessie Jiang</a><a href="about.html">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-<header class="hero"><div>
+<header class="hero">
+<div>
 <h1>Jessie Jiang</h1>
 <p>Mechanical and Aerospace Engineering · Princeton University · Class of 2029</p><p>From Philadelphia, PA</p>
 <a class="button" href="#projects">Projects</a><a class="button" href="https://www.linkedin.com/in/jessie-jiang09/" target="_blank" rel="noopener">LinkedIn</a>
-</div><figure class="headshot" style="margin:0"><img src="headshot1.jpeg" alt="Headshot of Jessie Jiang" onerror="this.parentNode.remove()"></figure></div><figure class="headshot" style="margin:0">
-<svg class="gears" viewBox="-2 -2 214 214" aria-hidden="true">
-  <g transform="translate(155 155)">
-    <circle r="50" pathLength="32" stroke-width="10" stroke-dasharray="1 1" transform="rotate(-5.625)"/>
-    <circle r="45"/><circle r="12"/>
-  </g>
-  <g transform="translate(54 155)">
-    <circle r="50" pathLength="32" stroke-width="10" stroke-dasharray="1 1" transform="rotate(5.625)"/>
-    <circle r="45"/><circle r="12"/>
-  </g>
-  <g transform="translate(155 54)">
-    <circle r="50" pathLength="32" stroke-width="10" stroke-dasharray="1 1" transform="rotate(5.625)"/>
-    <circle r="45"/><circle r="12"/>
-  </g>
+</div>
+<svg class="gears" viewBox="-2 -2 214 214" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+  <path d="M199.7 149.9L209.9 151.6A55 55 0 0 1 209.9 158.4L199.7 160.1A45 45 0 0 1 198.3 167.4L207.0 172.9A55 55 0 0 1 204.4 179.1L194.4 176.8A45 45 0 0 1 190.2 183.0L196.2 191.4A55 55 0 0 1 191.4 196.2L183.0 190.2A45 45 0 0 1 176.8 194.4L179.1 204.4A55 55 0 0 1 172.9 207.0L167.4 198.3A45 45 0 0 1 160.1 199.7L158.4 209.9A55 55 0 0 1 151.6 209.9L149.9 199.7A45 45 0 0 1 142.6 198.3L137.1 207.0A55 55 0 0 1 130.9 204.4L133.2 194.4A45 45 0 0 1 127.0 190.2L118.6 196.2A55 55 0 0 1 113.8 191.4L119.8 183.0A45 45 0 0 1 115.6 176.8L105.6 179.1A55 55 0 0 1 103.0 172.9L111.7 167.4A45 45 0 0 1 110.3 160.1L100.1 158.4A55 55 0 0 1 100.1 151.6L110.3 149.9A45 45 0 0 1 111.7 142.6L103.0 137.1A55 55 0 0 1 105.6 130.9L115.6 133.2A45 45 0 0 1 119.8 127.0L113.8 118.6A55 55 0 0 1 118.6 113.8L127.0 119.8A45 45 0 0 1 133.2 115.6L130.9 105.6A55 55 0 0 1 137.1 103.0L142.6 111.7A45 45 0 0 1 149.9 110.3L151.6 100.1A55 55 0 0 1 158.4 100.1L160.1 110.3A45 45 0 0 1 167.4 111.7L172.9 103.0A55 55 0 0 1 179.1 105.6L176.8 115.6A45 45 0 0 1 183.0 119.8L191.4 113.8A55 55 0 0 1 196.2 118.6L190.2 127.0A45 45 0 0 1 194.4 133.2L204.4 130.9A55 55 0 0 1 207.0 137.1L198.3 142.6A45 45 0 0 1 199.7 149.9Z"/>
+  <circle cx="155" cy="155" r="38"/><circle cx="155" cy="155" r="12"/>
+  <path d="M98.8 158.7L108.5 162.4A55 55 0 0 1 107.2 169.0L96.9 168.7A45 45 0 0 1 94.0 175.6L101.5 182.7A55 55 0 0 1 97.8 188.3L88.3 184.1A45 45 0 0 1 83.1 189.3L87.3 198.8A55 55 0 0 1 81.7 202.5L74.6 195.0A45 45 0 0 1 67.7 197.9L68.0 208.2A55 55 0 0 1 61.4 209.5L57.7 199.8A45 45 0 0 1 50.3 199.8L46.6 209.5A55 55 0 0 1 40.0 208.2L40.3 197.9A45 45 0 0 1 33.4 195.0L26.3 202.5A55 55 0 0 1 20.7 198.8L24.9 189.3A45 45 0 0 1 19.7 184.1L10.2 188.3A55 55 0 0 1 6.5 182.7L14.0 175.6A45 45 0 0 1 11.1 168.7L0.8 169.0A55 55 0 0 1 -0.5 162.4L9.2 158.7A45 45 0 0 1 9.2 151.3L-0.5 147.6A55 55 0 0 1 0.8 141.0L11.1 141.3A45 45 0 0 1 14.0 134.4L6.5 127.3A55 55 0 0 1 10.2 121.7L19.7 125.9A45 45 0 0 1 24.9 120.7L20.7 111.2A55 55 0 0 1 26.3 107.5L33.4 115.0A45 45 0 0 1 40.3 112.1L40.0 101.8A55 55 0 0 1 46.6 100.5L50.3 110.2A45 45 0 0 1 57.7 110.2L61.4 100.5A55 55 0 0 1 68.0 101.8L67.7 112.1A45 45 0 0 1 74.6 115.0L81.7 107.5A55 55 0 0 1 87.3 111.2L83.1 120.7A45 45 0 0 1 88.3 125.9L97.8 121.7A55 55 0 0 1 101.5 127.3L94.0 134.4A45 45 0 0 1 96.9 141.3L107.2 141.0A55 55 0 0 1 108.5 147.6L98.8 151.3A45 45 0 0 1 98.8 158.7Z"/>
+  <circle cx="54" cy="155" r="38"/><circle cx="54" cy="155" r="12"/>
+  <path d="M199.8 57.7L209.5 61.4A55 55 0 0 1 208.2 68.0L197.9 67.7A45 45 0 0 1 195.0 74.6L202.5 81.7A55 55 0 0 1 198.8 87.3L189.3 83.1A45 45 0 0 1 184.1 88.3L188.3 97.8A55 55 0 0 1 182.7 101.5L175.6 94.0A45 45 0 0 1 168.7 96.9L169.0 107.2A55 55 0 0 1 162.4 108.5L158.7 98.8A45 45 0 0 1 151.3 98.8L147.6 108.5A55 55 0 0 1 141.0 107.2L141.3 96.9A45 45 0 0 1 134.4 94.0L127.3 101.5A55 55 0 0 1 121.7 97.8L125.9 88.3A45 45 0 0 1 120.7 83.1L111.2 87.3A55 55 0 0 1 107.5 81.7L115.0 74.6A45 45 0 0 1 112.1 67.7L101.8 68.0A55 55 0 0 1 100.5 61.4L110.2 57.7A45 45 0 0 1 110.2 50.3L100.5 46.6A55 55 0 0 1 101.8 40.0L112.1 40.3A45 45 0 0 1 115.0 33.4L107.5 26.3A55 55 0 0 1 111.2 20.7L120.7 24.9A45 45 0 0 1 125.9 19.7L121.7 10.2A55 55 0 0 1 127.3 6.5L134.4 14.0A45 45 0 0 1 141.3 11.1L141.0 0.8A55 55 0 0 1 147.6 -0.5L151.3 9.2A45 45 0 0 1 158.7 9.2L162.4 -0.5A55 55 0 0 1 169.0 0.8L168.7 11.1A45 45 0 0 1 175.6 14.0L182.7 6.5A55 55 0 0 1 188.3 10.2L184.1 19.7A45 45 0 0 1 189.3 24.9L198.8 20.7A55 55 0 0 1 202.5 26.3L195.0 33.4A45 45 0 0 1 197.9 40.3L208.2 40.0A55 55 0 0 1 209.5 46.6L199.8 50.3A45 45 0 0 1 199.8 57.7Z"/>
+  <circle cx="155" cy="54" r="38"/><circle cx="155" cy="54" r="12"/>
 </svg>
-<img src="headshot1.jpeg" alt="Headshot of Jessie Jiang" onerror="this.remove()"></figure>
+<figure class="headshot"><img src="headshot1.jpeg" alt="Headshot of Jessie Jiang" onerror="this.parentNode.remove()"></figure>
 </header>
 <main>
 <section id="projects"><h2>Projects</h2><div class="grid">
